@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css?family=Open+Sans&display=swap');
+
+body {
+    background-color: #eee;
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+    overflow-x: hidden;
+}
+
+section {
+    padding: 2rem;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+.header {
+    top: 0;
+    position: sticky;
+    background-color: #fff;
+    border-bottom: 0.5rem solid rgba(0, 0, 0, .2);
+    z-index: 1000;
+}
+
+.header .flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+}
+
+.header .flex .logo {
+    font-size: 2.5rem;
+    color: #2c3e50;
+}
+
+.header .flex .search {
+    width: 50rem;
+    border-radius: .5rem;
+    background-color: #eee;
+    padding: 1.5rem 2rem;
+    display: flex;
+    gap: 2rem;
+}
+
+.header .flex .search input {
+    width: 100%;
+    font-size: 1.8rem;
+    color: #2c3e50;
+    background: none;
+}
+
+.header .flex .search button {
+    background: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #2c3e50;
+}
+
+.header .flex .icons div {
+    font-size: 2rem;
+    color: #2c3e50;
+    background-color: #eee;
+    border-radius: .5rem;
+    height: 4.5rem;
+    width: 4.5rem;
+    line-height: 4.5rem;
+    cursor: pointer;
+    text-align: center;
+    margin-left: .7rem;
+}
+
+.header .flex .profile {
+    position: absolute;
+    top: 120%;
+    right: 2rem;
+    background-color: #fff;
+    border-radius: .5rem;
+    padding: 1.5rem;
+    text-align: center;
+    overflow: hidden;
+    transform: scale(0);
+    transition: .2s linear;
+    width: 30rem;
+}
+
+.header .flex .profile.active {
+    transform: scale(1);
+}
+
+.navbar a {
+    text-decoration: none;
+    color: blue;
+}
+.search input{
+    border: none;
+}
+.profile a {
+    color: blue;
+}
+
+.side-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 25rem;
+    background-color: #f4f4f4;
+    height: 100vh;
+    border-right: 1px solid #ddd;     
+    z-index: 400;
+    overflow-y: auto;
+    padding: 2rem 1rem;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); 
+}
+
+.side-bar .profile {
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-top: 5rem;
+}
+
+.side-bar .navbar a {
+    padding: 1rem 0; 
+    font-size: 1.8rem;
+    color: #333;
+    display: block;
+    padding: 2rem;
+    font-size: 2rem;
+    transition: background-color 0.3s ease; 
+}
+
+.side-bar .navbar a:hover {
+    background-color: #eee;
+   
+}
+
+.courses {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+    text-align: center;
+    margin-left: 25rem;
+    overflow-y: auto;
+}
+
+.courses .heading {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.courses .wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.wrapper .box {
+    padding: 30px 20px;
+    background: #fff;
+    border-radius: 10px;
+    transition: .5s;
+    text-align: center;
+}
+
+.box i {
+    font-size: 60px;
+    color: #7494ec;
+    margin-bottom: 15px;
+}
+
+.box h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.box p {
+    margin: 10px 0 18px;
+    text-align: center;
+}
+
+.box .btn {
+    display: block;
+    margin: 0 auto;
+    padding: 8px 20px;
+    background: #7494ec;
+    border: 2px solid #7494ec;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: .5s;
+    width: fit-content;
+}
+
+.box .btn:hover {
+    background: transparent;
+    color: #7494ec;
+}
+
+

@@ -1,0 +1,64 @@
+/* Container styles */
+
+html { 
+    background: url(classroom.jpeg) no-repeat center center fixed; 
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+  }
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /*  viewport height */
+  }
+/* Card styles */
+.card {
+    width: 400px;
+    height: 350px;
+    background-color: #0f6da3 
+  
+}
+
+/* Card header style */
+.card-header h3 {
+    color: white; /* White text color */
+}
+
+/* Input group span style */
+.input-group span {
+    background-color: #0d95e3; /*  background colour */
+    border: none; /* No border */
+    color: white; /* border colour */
+}
+
+/* Input focus styles (remove default outline) */
+input:focus {
+    outline: none; /* Remove default outline */
+    box-shadow: none; /* Remove default box shadow */
+}
+
+/* Registration button styles */
+.registration_btn {
+    color: white; /* Button colour */
+    background-color: #0d95e3; /* background colour */
+}
+
+/* Registration button hover styles */
+.registration_btn:hover {
+    color: black; /* black hover */
+    background-color: white; /* background hover */
+}
+
+/* Sign up and sign in link styles */
+.signup a,
+.signin a {
+    color: #0d95e3; /* sign in colour */
+}
+
+/* Sign in card styles */
+.signin_card {
+    height: 300px; 
+}

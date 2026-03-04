@@ -1,0 +1,137 @@
+<?php
+
+include 'components/connect.php';
+
+if(isset($_COOKIE['user_id'])){
+   $user_id = $_COOKIE['user_id'];
+}else{
+   $user_id = '';
+   header('location:login.php');
+}
+$select_likes = $conn->prepare("SELECT * FROM `likes` WHERE user_id = ?");
+$select_likes->execute([$user_id]);
+$total_likes = $select_likes->rowCount();
+
+$select_comments = $conn->prepare("SELECT * FROM `comments` WHERE user_id = ?");
+$select_comments->execute([$user_id]);
+$total_comments = $select_comments->rowCount();
+
+$select_bookmark = $conn->prepare("SELECT * FROM `bookmark` WHERE user_id = ?");
+$select_bookmark->execute([$user_id]);
+$total_bookmarked = $select_bookmark->rowCount();
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>user profile</title>
+
+   <!-- box icon -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+   <!-- custom css file link  -->
+   <link rel="stylesheet" href="css/user_style.css">
+
+</head>
+<body>
+
+<?php include 'components/user_header.php'; ?>
+   <div class="banner">
+        <div class="detail">
+            <div class="title">
+                <a href="index.php">home</a><span><i class='bx bx-chevron-right'></i> user profile</span>
+            </div>
+            <h1>user profile</h1>
+            <p>Dive in and learn React.js from scratch! Learn Reactjs, Hooks, Redux, React Routing, Animations, Next.js and way more!</p>
+            <div class="flex-btn">
+                <a href="login.php" class="btn">all courses</a>
+                <a href="contact.php" class="btn">contact us</a>
+            </div>
+        </div>
+        <img src="image/about.png">
+    </div>
+<section class="profile">
+   <div class="heading">
+      <h1>profile details</h1>
+   </div>
+   
+
+   <div class="details">
+
+      <div class="user">
+         <img src="uploaded_files/<?= $fetch_profile['image']; ?>" alt="">
+         <h3><?= $fetch_profile['name']; ?></h3>
+         <p>student</p>
+         <a href="update.php" class="btn">update profile</a>
+      </div>
+
+      <div class="box-container">
+
+         <div class="box">
+            <div class="flex">
+               <i class='bx bxs-bookmarks' ></i>
+               <div>
+                  <h3><?= $total_bookmarked; ?></h3>
+                  <span>saved playlists</span>
+               </div>
+               <a href="bookmark.php" class="btn">view playlists</a>
+            </div>
+            
+         </div>
+
+         <div class="box">
+            <div class="flex">
+               <i class='bx bxs-heart' ></i>
+               <div>
+                  <h3><?= $total_likes; ?></h3>
+                  <span>liked tutorials</span>
+               </div>
+               <a href="likes.php" class="btn">view liked</a>
+            </div>
+            
+         </div>
+
+         <div class="box">
+            <div class="flex">
+               <i class='bx bxs-chat'></i>
+               <div>
+                  <h3><?= $total_comments; ?></h3>
+                  <span>video comments</span>
+               </div>
+               <a href="comments.php" class="btn">view comments</a>
+            </div>
+            
+         </div>
+
+      </div>
+
+   </div>
+
+</section>
+
+<!-- profile section ends -->
+
+
+
+
+
+
+
+
+
+
+
+
+<?php include 'components/footer.php'; ?>
+
+<!-- footer section ends -->
+
+<!-- custom js file link  -->
+<script src="js/script.js"></script>
+   
+</body>
+</html>
